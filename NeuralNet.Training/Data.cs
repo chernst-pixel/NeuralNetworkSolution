@@ -5,7 +5,7 @@ namespace NeuralNet.Training
 {
     public class Data
     {
-        public double[] input;
+        public double[,,] input;
         public double[] lable;
         public string   path;
         public Data(string path, string value)
@@ -14,20 +14,18 @@ namespace NeuralNet.Training
             this.lable = GetValue(int.Parse(value));
             this.path  = path;
         }
-        private double[] GetInput(string path)
+        private double[,,] GetInput(string path)
         {
             Bitmap image = new Bitmap(path);
 
-            int index = 0;
-            double[] input = new double[28 * 28];
+            double[,,] input = new double[1, 28, 28];
 
-            for (int y = 0; y < 28; y++)
+            for (int row = 0; row < 28; row++)
             {
-                for (int x = 0; x < 28; x++)
+                for (int col = 0; col < 28; col++)
                 {
-                    Color pixel  = image.GetPixel(x, y);
-                    input[index] = (double)pixel.R / 255.0;
-                    index++;
+                    Color pixel  = image.GetPixel(col, row);
+                    input[0, row, col] = ((double)pixel.R + (double)pixel.G + (double)pixel.B) / 3 / 255.0;
                 }
             }
             return input;

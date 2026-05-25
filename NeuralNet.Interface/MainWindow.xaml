@@ -9,12 +9,12 @@
     <Grid>
         <Image  x:Name="img_drawing"                 HorizontalAlignment="Left" Height="280" Margin="90,90,0,0"   VerticalAlignment="Top" Width="280" MouseMove="img_drawing_MouseMove"/>
         <Label  x:Name="lbl_result"  Content=""      HorizontalAlignment="Left" Height="280" Margin="400,90,0,0"  VerticalAlignment="Top" Width="140"/>
-        <Label x:Name="lbl_error"    Content=""      HorizontalAlignment="Left" Height="50"  Margin="90,25,0,0"   VerticalAlignment="Top" Width="595"/>
+        <Label x:Name="lbl_error"    Content=""      HorizontalAlignment="Left" Height="50"  Margin="90,25,0,0"   VerticalAlignment="Top" Width="700"/>
         <Button x:Name="btn_clear"   Content="Clear" HorizontalAlignment="Left" Height="70"  Margin="545,165,0,0" VerticalAlignment="Top" Width="140" Click="btn_clear_Click"/>
         <Button x:Name="btn_send"    Content="Test"  HorizontalAlignment="Left" Height="70"  Margin="545,90,0,0"  VerticalAlignment="Top" Width="140" Click="btn_send_Click"/>
-        
+
         <Border BorderBrush="Black" BorderThickness="3" HorizontalAlignment="Left" Height="280" Margin="90,90,0,0" VerticalAlignment="Top" Width="280" />
-        
+
 
 
     </Grid>

@@ -1,6 +1,7 @@
 ﻿using NeuralNet.Core.Layers;
 using NeuralNet.Core.Models;
-using System.Text.Json;
+using Newtonsoft.Json;
+using System.Net;
 
 namespace NeuralNet.Core.Serialization
 {
@@ -11,7 +12,7 @@ namespace NeuralNet.Core.Serialization
         public static void Serialize(NeuralNetwork network, string path=null)
         {
             NeuralNetworkModel model = network.ExportModel();
-            string json = JsonSerializer.Serialize(model, new JsonSerializerOptions { WriteIndented = true });
+            string json = JsonConvert.SerializeObject(model, Formatting.Indented, new JsonSerializerSettings { TypeNameHandling = TypeNameHandling.All});
 
             if(path != null)  File.WriteAllText(path, json);
             else              File.WriteAllText(GetPathToFile(model_folder, model_name), json);
@@ -25,19 +26,28 @@ namespace NeuralNet.Core.Serialization
             string json;
             if (path != null) json    = File.ReadAllText(path);
             else              json    = File.ReadAllText(GetPathToFile(model_folder, model_name));
-            NeuralNetworkModel model  = JsonSerializer.Deserialize<NeuralNetworkModel>(json);
+            NeuralNetworkModel model  = JsonConvert.DeserializeObject<NeuralNetworkModel>(json, new JsonSerializerSettings { TypeNameHandling = TypeNameHandling.All });
 
 
             foreach (var layer in model.Layers)
             {
-                switch (layer.Type)
+                switch (layer)
                 {
-                    case "Dense":
-                        network.AddLayer(DenseLayer.FromModel(layer));
+
+                    case ConvolutionalLayerModel conv:
+                        network.AddLayer(ConvolutionalLayer.FromModel(conv));
                         break;
 
-                    case "ReLU":
+                    case DenseLayerModel dense:
+                        network.AddLayer(DenseLayer.FromModel(dense));
+                        break;
+
+                    case LayerModel baseLayer when baseLayer.Type == "ReLU":
                         network.AddLayer(new ReLULayer());
+                        break;
+
+                    case LayerModel baseLayer when baseLayer.Type == "Flatten":
+                        network.AddLayer(new FlattenLayer());
                         break;
 
                     default:

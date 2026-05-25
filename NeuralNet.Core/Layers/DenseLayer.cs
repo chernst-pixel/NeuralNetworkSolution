@@ -15,9 +15,9 @@ namespace NeuralNet.Core.Layers
 
         public DenseLayer(int inputSize, int outputSize)
         {
-            this.inputSize   = inputSize;
-            this.outputSize  = outputSize;
-            neurons = new Neuron[outputSize];
+            this.inputSize      = inputSize;
+            this.outputSize     = outputSize;
+            neurons             = new Neuron[outputSize];
 
             for (int neuron = 0; neuron < outputSize; neuron++)
             {
@@ -39,7 +39,7 @@ namespace NeuralNet.Core.Layers
 
         public object Backward(object gradOutput)
         {
-            double [] gradsPreActivation = (double[])gradOutput;
+            double [] gradsInput = (double[])gradOutput;
             gradsWeights = new double[outputSize, inputSize];
             gradsBias = new double[outputSize];
 
@@ -47,29 +47,29 @@ namespace NeuralNet.Core.Layers
             {
                 for (int weight = 0; weight < inputSize; weight++)
                 {
-                    gradsWeights[neuron, weight] = gradsPreActivation[neuron] * input[weight];
+                    gradsWeights[neuron, weight] = gradsInput[neuron] * input[weight];
                 }
-                gradsBias[neuron] = gradsPreActivation[neuron];
+                gradsBias[neuron] = gradsInput[neuron];
             }
 
-            return CalculateHiddenGrads(gradsPreActivation);
+            return CalculateGradsInput(gradsInput);
         }
 
-        private double[] CalculateHiddenGrads(double[] gradsPreActivation)
+        private double[] CalculateGradsInput(double[] gradsPreActivation)
         {
-            double[] hiddenGrads = new double[inputSize];
+            double[] gradsInput = new double[inputSize];
 
             for (int inputNeuron = 0; inputNeuron < inputSize; inputNeuron++)
             {
-                hiddenGrads[inputNeuron] = 0;
+                gradsInput[inputNeuron] = 0;
 
                 for (int neuron = 0; neuron < outputSize; neuron++)
                 {
-                    hiddenGrads[inputNeuron] += gradsPreActivation[neuron] * neurons[neuron].weights[inputNeuron];
+                    gradsInput[inputNeuron] += gradsPreActivation[neuron] * neurons[neuron].weights[inputNeuron];
                 }
             }
 
-            return hiddenGrads;
+            return gradsInput;
         }
 
         public void Update(double learningRate)
@@ -87,7 +87,7 @@ namespace NeuralNet.Core.Layers
 
         public LayerModel ToModel()
         {
-            return new LayerModel
+            return new DenseLayerModel
             {
                 Type        = "Dense",
                 Weights     = TensorSerialization.ToJagged ( CloneWeights() ),
@@ -122,15 +122,11 @@ namespace NeuralNet.Core.Layers
         }
 
 
-        public static DenseLayer FromModel(LayerModel model)
+        public static DenseLayer FromModel(DenseLayerModel model)
         {
-            DenseLayer layer = new DenseLayer(
-                model.InputSize!.Value,
-                model.OutputSize!.Value);
+            DenseLayer layer = new DenseLayer(model.InputSize, model.OutputSize);
 
-            layer.SetWeightsAndBiases(
-                TensorSerialization.ToRect((double[][])model.Weights!.Clone() ),
-                (double[])model.Biases!.Clone());
+            layer.SetWeightsAndBiases(TensorSerialization.ToRect((double[][])model.Weights!.Clone() ), (double[])model.Biases!.Clone());
 
             return layer;
         }

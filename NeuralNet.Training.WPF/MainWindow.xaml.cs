@@ -14,11 +14,6 @@ namespace NeuralNet.Training.WPF
         Epoch           epoch = new Epoch();
         Test            test  = new Test();
         private int     epochs = 1;
-        private int[][] network_structure =  [
-                                    [784, 128],
-                                    [128,  64],
-                                    [ 64,  10],
-                                    ];
         public MainWindow()
         {
             InitializeComponent();

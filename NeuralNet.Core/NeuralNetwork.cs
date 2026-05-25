@@ -1,7 +1,6 @@
 ﻿using NeuralNet.Core.Layers;
 using NeuralNet.Core.Losses;
 using NeuralNet.Core.Models;
-using System.Text.Json.Serialization;
 
 namespace NeuralNet.Core
 {
@@ -14,18 +13,19 @@ namespace NeuralNet.Core
         public NeuralNetwork()
         {
             layers = new();
-            layers.Add(new DenseLayer(28*28, 128));
+            layers.Add(new ConvolutionalLayer(1, 8, 3, 3, 1));
             layers.Add(new ReLULayer());
-            layers.Add(new DenseLayer(128, 10));
-            
-            this.loss = new SoftmaxCrossEntropyLoss();
-        }
 
-        [JsonConstructor]
-        public NeuralNetwork(List<ILayer> layers, ILoss loss)
-        {
-            this.layers         = layers;
-            this.loss           = loss;
+            layers.Add(new ConvolutionalLayer(8, 16, 3, 3, 1));
+            layers.Add(new ReLULayer());
+
+            layers.Add(new FlattenLayer());
+
+            layers.Add(new DenseLayer(28*28*16, 64));
+            layers.Add(new ReLULayer());
+
+            layers.Add(new DenseLayer(64, 10));
+            this.loss = new SoftmaxCrossEntropyLoss();
         }
 
         public double[] Forward(object input)
@@ -40,7 +40,7 @@ namespace NeuralNet.Core
             return (double[])activation;
         }
 
-        public double TrainSample(double[] input, double[] target)
+        public double TrainSample(double[,,] input, double[] target)
         {
             double[]    preActivation   = Forward(input);
             double      loss            = this.loss.Forward(preActivation, target);
@@ -62,7 +62,7 @@ namespace NeuralNet.Core
             }
         }
 
-        public double[] Predict(double[] input)
+        public double[] Predict(double[,,] input)
         {
             double[] preActivation = Forward(input);
             return Activations.Softmax(preActivation);
