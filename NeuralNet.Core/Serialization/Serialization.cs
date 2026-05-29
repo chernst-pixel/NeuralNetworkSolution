@@ -42,6 +42,10 @@ namespace NeuralNet.Core.Serialization
                         network.AddLayer(DenseLayer.FromModel(dense));
                         break;
 
+                    case MaxPooling2DLayerModel maxPooling2D:
+                        network.AddLayer(MaxPooling2DLayer.FromModel(maxPooling2D));
+                        break;
+
                     case LayerModel baseLayer when baseLayer.Type == "ReLU":
                         network.AddLayer(new ReLULayer());
                         break;
@@ -50,7 +54,12 @@ namespace NeuralNet.Core.Serialization
                         network.AddLayer(new FlattenLayer());
                         break;
 
+                    case LayerModel baseLayer when baseLayer.Type == "GAP":
+                        network.AddLayer(new GAPLayer());
+                        break;
+
                     default:
+                        
                         throw new NotSupportedException(
                             $"Unknown layer type: {layer.Type}");
                 }

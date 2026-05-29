@@ -7,24 +7,26 @@ namespace NeuralNet.Core
 
     public class NeuralNetwork
     {
-        double  learningRate = 0.01;
         public List<ILayer> layers  { get; set; } 
         public ILoss        loss    { get; set; }
         public NeuralNetwork()
         {
             layers = new();
-            layers.Add(new ConvolutionalLayer(1, 8, 3, 3, 1));
+            
+            layers.Add(new ConvolutionalLayer(1, 32, 5, 5, 1));
+            layers.Add(new ReLULayer());
+            layers.Add(new MaxPooling2DLayer(2, 2));
+
+            layers.Add(new ConvolutionalLayer(32, 64, 5, 5, 1));
+            layers.Add(new ReLULayer());
+            layers.Add(new MaxPooling2DLayer(2, 2));
+
+            layers.Add(new GAPLayer());
+
+            layers.Add(new DenseLayer(64, 128));
             layers.Add(new ReLULayer());
 
-            layers.Add(new ConvolutionalLayer(8, 16, 3, 3, 1));
-            layers.Add(new ReLULayer());
-
-            layers.Add(new FlattenLayer());
-
-            layers.Add(new DenseLayer(28*28*16, 64));
-            layers.Add(new ReLULayer());
-
-            layers.Add(new DenseLayer(64, 10));
+            layers.Add(new DenseLayer(128, 10));
             this.loss = new SoftmaxCrossEntropyLoss();
         }
 
@@ -40,16 +42,16 @@ namespace NeuralNet.Core
             return (double[])activation;
         }
 
-        public double TrainSample(double[,,] input, double[] target)
+        public double TrainSample(double[,,] input, double[] target, double learningRate)
         {
             double[]    preActivation   = Forward(input);
             double      loss            = this.loss.Forward(preActivation, target);
 
-            BackwardAndUpdate();
+            BackwardAndUpdate(learningRate);
             return loss;
         }
 
-        public void BackwardAndUpdate()
+        public void BackwardAndUpdate(double learningRate)
         {
             object grads_activation = loss.Backward();
             for (int layer = layers.Count() - 1; layer > -1; layer--)
@@ -58,7 +60,7 @@ namespace NeuralNet.Core
             }
             foreach (ILayer layer in layers)
             {
-                layer.Update(this.learningRate);
+                layer.Update(learningRate);
             }
         }
 

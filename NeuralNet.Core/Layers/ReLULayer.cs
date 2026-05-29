@@ -25,7 +25,7 @@ namespace NeuralNet.Core.Layers
 
         private object Backward3D(double[,,] gradOutput, bool[,,] mask)
         {
-            double[,,] gradsActivation = new double[gradOutput.GetLength(0), gradOutput.GetLength(1), gradOutput.GetLength(2)];
+            double[,,] gradInput = new double[gradOutput.GetLength(0), gradOutput.GetLength(1), gradOutput.GetLength(2)];
 
             for (int channel = 0; channel < gradOutput.GetLength(0); channel++)
             {
@@ -33,27 +33,27 @@ namespace NeuralNet.Core.Layers
                 {
                     for (int col = 0; col < gradOutput.GetLength(2); col++)
                     {
-                        if (mask[channel,row,col]) gradsActivation[channel, row, col] = gradOutput[channel, row, col];
-                        else gradsActivation[channel, row, col] = 0.0;
+                        if (mask[channel,row,col]) gradInput[channel, row, col] = gradOutput[channel, row, col];
+                        else gradInput[channel, row, col] = 0.0;
                     }
                 }
                 
             }
 
-            return gradsActivation;
+            return gradInput;
         }
 
         private object Backward1D(double[] gradOutput, bool[] mask)
         {
-            double[] gradsActivation = new double[gradOutput.Length];
+            double[] gradInput = new double[gradOutput.Length];
 
             for (int index = 0; index < gradOutput.Length; index++)
             {
-                if (mask[index])    gradsActivation[index] = gradOutput[index];
-                else                gradsActivation[index] = 0.0;
+                if (mask[index])    gradInput[index] = gradOutput[index];
+                else                gradInput[index] = 0.0;
             }
 
-            return gradsActivation;
+            return gradInput;
         }
 
         public object Forward(object input)

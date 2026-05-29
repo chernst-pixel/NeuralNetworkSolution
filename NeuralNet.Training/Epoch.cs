@@ -12,17 +12,19 @@ namespace NeuralNet.Training
         public double[] RunEpoch(int epochs, IProgress<int[]> progress, NeuralNetwork network)
         {
             int      count;
-            int      list_length = trainings_data.Count;
-            double   epoch_loss  = 0.0;
+            int      list_length    = trainings_data.Count;
+            double   epoch_loss     = 0.0;
+            double   learningRate  = 0.01;
             double[] losses = new double[epochs];
             
             for (int epoch = 0; epoch < epochs; epoch++)
             {
+                if (epoch % 5 == 0) learningRate *= 0.5;
                 Shuffle<Data>(trainings_data);
                 count = 0;
                 foreach (Data data in trainings_data)
                 {
-                    epoch_loss +=  network.TrainSample(data.input, data.lable);
+                    epoch_loss +=  network.TrainSample(data.input, data.lable, learningRate);
                     count++;
                     if (count % 100 == 0) progress.Report([epoch, count, list_length]);
                 }

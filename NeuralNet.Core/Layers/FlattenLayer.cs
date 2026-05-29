@@ -16,7 +16,7 @@ namespace NeuralNet.Core.Layers
             if (gradOutput1D.Length != channels * rows * cols)
                 throw new InvalidOperationException("Gradient size does not match flatten shape.");
 
-            double[,,]  gradsActivation = new double[channels, rows, cols];
+            double[,,]  gradInput = new double[channels, rows, cols];
 
             int index = 0;
 
@@ -26,13 +26,13 @@ namespace NeuralNet.Core.Layers
                 {
                     for (int col = 0; col < this.cols; col++)
                     {
-                        gradsActivation[channel, row, col] = gradOutput1D[index];
+                        gradInput[channel, row, col] = gradOutput1D[index];
                         index++;
                     }
                 }
             }
             
-            return gradsActivation;
+            return gradInput;
         }
 
         public object Forward(object input)

@@ -40,13 +40,13 @@ namespace NeuralNet.Core.Layers
 
         public object Backward(object gradOutput)
         {
-            double[,,] gradsPreActivation = (double[,,])gradOutput;
+            double[,,] gradInput = (double[,,])gradOutput;
             gradsWeights = new double[numFilters, inputChannels, filterHeight, filterWidth];
             gradsBias = new double[numFilters];
 
 
-            int height_out  = gradsPreActivation.GetLength(1);
-            int width_out   = gradsPreActivation.GetLength(2);
+            int height_out  = gradInput.GetLength(1);
+            int width_out   = gradInput.GetLength(2);
 
 
             for (int filter = 0;filter < numFilters; filter++)
@@ -67,7 +67,7 @@ namespace NeuralNet.Core.Layers
 
                                     if(inRow >= 0 && inRow < this.inputHeight && inCol >= 0 && inCol < this.inputWidth)
                                     {
-                                        sum += lastInput[channel, inRow, inCol] * gradsPreActivation[filter, outRow, outCol];
+                                        sum += lastInput[channel, inRow, inCol] * gradInput[filter, outRow, outCol];
                                     }
                                 }
                             }
@@ -85,19 +85,19 @@ namespace NeuralNet.Core.Layers
                 {
                     for(int outCol = 0; outCol < width_out; outCol++)
                     {
-                        biasSum += gradsPreActivation[filter, outRow, outCol];
+                        biasSum += gradInput[filter, outRow, outCol];
                     }
                 }
                 gradsBias[filter] = biasSum;
             }
 
-            return CalculateGradsInput(gradsPreActivation); 
+            return CalculateGradsInput(gradInput); 
         }
 
-        private double[,,] CalculateGradsInput(double[,,] gradsPreActivation)
+        private double[,,] CalculateGradsInput(double[,,] gradInput)
         {
-            int         heightOut   = gradsPreActivation.GetLength(1);
-            int         widthOut    = gradsPreActivation.GetLength(2);
+            int         heightOut   = gradInput.GetLength(1);
+            int         widthOut    = gradInput.GetLength(2);
             double[,,]  gradsInput  = new double[inputChannels, inputHeight, inputWidth];
 
 
@@ -107,7 +107,7 @@ namespace NeuralNet.Core.Layers
                 { 
                     for(int outCol = 0; outCol < widthOut; outCol++)
                     {
-                        double grad = gradsPreActivation[filter, outRow, outCol];
+                        double grad = gradInput[filter, outRow, outCol];
 
                         int baseRow = outRow * stride;
                         int baseCol = outCol * stride;

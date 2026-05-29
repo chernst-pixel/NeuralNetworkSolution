@@ -13,7 +13,7 @@ namespace NeuralNet.Training.WPF
         NeuralNetwork   network;
         Epoch           epoch = new Epoch();
         Test            test  = new Test();
-        private int     epochs = 1;
+        private int     epochs = 20;
         public MainWindow()
         {
             InitializeComponent();
@@ -28,7 +28,7 @@ namespace NeuralNet.Training.WPF
             
             Dispatcher.Invoke(() =>
             {
-                lbl_status.Content = status;
+                txb_status.Text = status;
                 if(network_loaded && training_loaded)   btn_start_epoch.IsEnabled = true;
                 else                                    btn_start_epoch.IsEnabled = false;
                 if(network_loaded && test_loaded)       btn_start_test.IsEnabled  = true;
@@ -42,7 +42,7 @@ namespace NeuralNet.Training.WPF
 
             Dispatcher.Invoke(() =>
             {
-                lbl_error.Content = error;
+                txb_error.Text = error;
             });       
         }
 
@@ -70,7 +70,7 @@ namespace NeuralNet.Training.WPF
         {
             var progress = new Progress<int>(value =>
             {
-                lbl_update.Content = value;
+                txb_update.Text = value.ToString();
             });
 
             await Task.Run(() =>
@@ -86,7 +86,7 @@ namespace NeuralNet.Training.WPF
                 }
             });
 
-            lbl_update.Content = "Trainings Daten geladen!";
+            txb_update.Text = "Trainings Daten geladen!";
             StatusUpdate();
         }
 
@@ -94,7 +94,7 @@ namespace NeuralNet.Training.WPF
         {
             var progress = new Progress<int>(value =>
             {
-                lbl_update.Content = value;
+                txb_update.Text = value.ToString();
             });
 
             await Task.Run(() =>
@@ -110,7 +110,7 @@ namespace NeuralNet.Training.WPF
                 }
             });
 
-            lbl_update.Content = "Test Daten geladen!";
+            txb_update.Text = "Test Daten geladen!";
             StatusUpdate();
         }
 
@@ -118,7 +118,7 @@ namespace NeuralNet.Training.WPF
         {
             var progress = new Progress<int[]>(value =>
             {
-                lbl_update.Content = $"Epoch: {value[0] + 1} Daten {value[1]} von {value[2]}";
+                txb_update.Text = $"Epoch: {value[0] + 1} Daten {value[1]} von {value[2]}";
             });
 
             double[] losses = new double[epochs];
@@ -134,14 +134,14 @@ namespace NeuralNet.Training.WPF
                 report += $"\nEpoch {epoch + 1} Loss : {losses[epoch]:0.0000}";
             }
 
-            lbl_update.Content = "Epochs beendet" + report;
+            txb_update.Text = "Epochs beendet" + report;
         }
 
         private async void btn_start_test_Click(object sender, RoutedEventArgs e)
         {
             var progress = new Progress<int[]>(value =>
             {
-                lbl_update.Content = $"Daten {value[0]} von {value[1]} getestet";
+                txb_update.Text = $"Daten {value[0]} von {value[1]} getestet";
             });
 
             await Task.Run(() =>
@@ -150,8 +150,8 @@ namespace NeuralNet.Training.WPF
                 
             });
 
-            lbl_result.Content = $"Richtige ergebnisse: {test.correct_prediction} \nFalsche ergebnisse: {test.false_prediction} \nDurchschnitts Sicherheit: {test.average_certainty:0.00}";
-            lbl_update.Content = "Test beendet";
+            txb_result.Text = $"Richtige ergebnisse: {test.correct_prediction} \nFalsche ergebnisse: {test.false_prediction} \nDurchschnitts Sicherheit: {test.average_certainty:0.00}";
+            txb_update.Text = "Test beendet";
         }
     }
 }

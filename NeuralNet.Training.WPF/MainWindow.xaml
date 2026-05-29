@@ -5,16 +5,56 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:NeuralNet.Training.WPF"
         mc:Ignorable="d"
-        Title="Training Interface" Height="450" Width="1200">
+        Title="Training Interface" Height="450" Width="800">
     <Grid>
         <Button x:Name="btn_load_model"     Content="Lade Model"            HorizontalAlignment="Left" Margin="45, 20,0,0" VerticalAlignment="Top" Height="50" Width="150" Click="btn_load_model_Click"/>
         <Button x:Name="btn_load_training"  Content="Lade Trainings Daten"  HorizontalAlignment="Left" Margin="45, 75,0,0" VerticalAlignment="Top" Height="50" Width="150" Click="btn_load_training_Click" RenderTransformOrigin="0.487,0.474"/>
         <Button x:Name="btn_load_test"      Content="Lade Test Daten"       HorizontalAlignment="Left" Margin="45,130,0,0" VerticalAlignment="Top" Height="50" Width="150" Click="btn_load_test_Click"/>
         <Button x:Name="btn_start_epoch"    Content="Starte Epochen"        HorizontalAlignment="Left" Margin="45,185,0,0" VerticalAlignment="Top" Height="50" Width="150" Click="btn_start_epoch_Click"/>
         <Button x:Name="btn_start_test"     Content="Starte Test"           HorizontalAlignment="Left" Margin="45,240,0,0" VerticalAlignment="Top" Height="50" Width="150" Click="btn_start_test_Click"/>
-        <Label x:Name="lbl_status"          Content=""                      HorizontalAlignment="Left" Height="270" Margin="210, 20,0,0" VerticalAlignment="Top" Width="200"/>
-        <Label x:Name="lbl_error"           Content=""                      HorizontalAlignment="Left" Height="100" Margin=" 45,300,0,0" VerticalAlignment="Top" Width="1100"/>
-        <Label x:Name="lbl_update"          Content=""                      HorizontalAlignment="Left" Height="170" Margin="420, 20,0,0" VerticalAlignment="Top" Width="200"/>
-        <Label x:Name="lbl_result"          Content=""                      HorizontalAlignment="Left" Height="100" Margin="420,190,0,0" VerticalAlignment="Top" Width="200"/>
+
+        <TextBox 
+            x:Name="txb_status"
+            IsReadOnly="True"
+            TextWrapping="Wrap"
+            VerticalScrollBarVisibility="Auto"
+            HorizontalScrollBarVisibility="Auto"
+            Text="" 
+            Margin="220,20,378,144"
+            BorderThickness="0"/>
+
+        <TextBox 
+            x:Name="txb_error"
+            IsReadOnly="True"
+            TextWrapping="Wrap"
+            VerticalScrollBarVisibility="Auto"
+            HorizontalScrollBarVisibility="Auto"
+            Height="100"
+            Text="" 
+            Margin="45,317,28,17"
+            BorderThickness="0"/>
+
+
+        <TextBox 
+            x:Name="txb_result"
+            IsReadOnly="True"
+            TextWrapping="Wrap"
+            VerticalScrollBarVisibility="Auto"
+            HorizontalScrollBarVisibility="Auto"
+            Text="" 
+            Margin="433,195,177,144"
+            BorderThickness="0"/>
+
+        <TextBox 
+            x:Name="txb_update"
+            IsReadOnly="True"
+            TextWrapping="Wrap"
+            VerticalScrollBarVisibility="Auto"
+            HorizontalScrollBarVisibility="Auto"
+            Text="" 
+            Margin="433,20,177,244" 
+            BorderThickness="0"/>
+
+
     </Grid>
 </Window>
