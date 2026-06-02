@@ -6,7 +6,7 @@ die grundlegenden Konzepte des Machine Learnings praxisnah zu erlernen und besse
 ## Projektübersicht  
 
 Das neuronale Netz wird anhand des **MNIST‑Datensatzes** (handgeschriebene Ziffern 0–9) trainiert.  
-Zusätzlich bietet das Projekt die Möglichkeit, eigene Ziffern zu zeichnen und manuell zu labeln,  
+Zusätzlich bietet das Projekt die Möglichkeit, eigene Ziffern zu zeichnen, 
 um Vorhersagen außerhalb des klassischen Trainingsdatensatzes zu testen.  
 
 ## Motivation & Lernziel  
@@ -20,39 +20,49 @@ Dieses Projekt dient primär Lernzwecken und verfolgt das Ziel, folgende Aspekte
   
 ## Bekannte Einschränkungen  
 
-Das aktuelle Modell basiert auf einem **fully connected neuronalen network (FCNN)**.  
+1. Trainingszeit
+  Da das Netzwerk vollständig von Grund auf in C# implementiert wurde:
+    - ist das Training vergleichsweise rechenintensiv
+    - dauert deutlich länger als bei optimierten Frameworks
 
-Während die Genauigkeit bei standardisierten MNIST‑Testdaten akzeptabel ist,  
-sinkt die Erkennungsrate deutlich bei **frei gezeichneten Ziffern**.  
+2. Fehlklassifikationen ähnlicher Ziffern
+  Das Modell neigt dazu, visuell ähnliche Ziffern zu verwechseln, zum Beispiel:
+    - 9 → 3
+    - 5 → 6
+    - 4 → 9
+      
+    Dies liegt daran, dass sich ähnliche Formen in den gelernten Features überschneiden.
 
-Dies liegt hauptsächlich daran, dass:  
-- räumliche Bildmerkmale nicht explizit berücksichtigt werden  
-- selbst gezeichnete Ziffern sich in Strichstärke, Positionierung und Rauschen  
-  deutlich vom MNIST‑Datensatz unterscheiden  
+## Mögliche Erweiterungen  
 
-Diese Einschränkung verdeutlicht die Grenzen einfache Netze bei Bilddaten.  
-
-
-## Geplante Erweiterungen  
-
-Als nächster Schritt ist die Implementierung eines **Convolutional Neural Networks (CNN)** geplant.  
-
-Ein CNN eignet sich besser für Bilddaten, da:  
-- räumliche Strukturen erkannt werden können  
-- lokale Merkmale wie Kanten und Formen extrahiert werden  
-- die Generalisierung auf frei gezeichnete Ziffern verbessert wird  
-
-Ziel ist es, die Genauigkeit bei benutzerdefinierten Eingaben deutlich zu erhöhen  
-und ein robusteres Modell zu erstellen.  
+- Batch Normalization  
+- GPU-Optimierung  
+- Dropout zur Regularisierung  
 
 ## Architektur  
-- Input Layer : 784 Neuronen (28x28 Pixel)  
-- Hidden Layer 1: 128 Neuronen, Aktivierung: Relu 
-- Hidden Layer 2: 64 Neuronen, Aktivierung: Relu  
-- Output Layer : 10 Neuronen, Aktivierung: Softmax  
+- Input: 28 × 28 (Graustufenbild)
+  
+- Layer  1: Convolution (16 Filter, 5 x 5 Kernel, Stride = 1)
+- Layer  2: ReLU
+  
+- Layer  3: Max Pooling (2D)
+  
+- Layer  4: Convolution (32 Filter, 5 x 5 Kernel, Stride = 1)
+- Layer  5: ReLU
+  
+- Layer  6: Max Pooling (2D)
+  
+- Layer  7: Global Average Pooling
+  
+- Layer  8: Fully Connected (128 Neuronen)
+- Layer  9: ReLU
+  
+- Layer 10: Fully Connected (10 Neuronen)
+  
+- Output: Softmax + Cross-Entropy Loss 
 
-## Ergebnisse nach 5 Epochen  
-- Genauigkeit: 96,99%  
-- Korrekte Vorhersagen: 9 699  
-- Falsche Vorhersagen: 301  
-- Durchschnittliche Sicherheit: 98,12%  
+## Ergebnisse nach 10 Epochen  
+- Genauigkeit: 98,65%  
+- Korrekte Vorhersagen: 9 865  
+- Falsche Vorhersagen: 135  
+- Durchschnittliche Sicherheit: 98,74%  
