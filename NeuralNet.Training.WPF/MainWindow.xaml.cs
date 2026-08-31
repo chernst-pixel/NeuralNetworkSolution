@@ -3,6 +3,7 @@ using NeuralNet.Core.Serialization;
 using System.Windows;
 
 namespace NeuralNet.Training.WPF
+
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml
@@ -13,7 +14,7 @@ namespace NeuralNet.Training.WPF
         NeuralNetwork   network;
         Epoch           epoch = new Epoch();
         Test            test  = new Test();
-        private int     epochs = 20;
+        private int     epochs = 5;
         public MainWindow()
         {
             InitializeComponent();

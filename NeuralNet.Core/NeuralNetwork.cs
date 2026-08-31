@@ -13,17 +13,17 @@ namespace NeuralNet.Core
         {
             layers = new();
             
-            layers.Add(new ConvolutionalLayer(1, 32, 5, 5, 1));
+            layers.Add(new ConvolutionalLayer(1, 16, 5, 5, 1));
             layers.Add(new ReLULayer());
             layers.Add(new MaxPooling2DLayer(2, 2));
 
-            layers.Add(new ConvolutionalLayer(32, 64, 5, 5, 1));
+            layers.Add(new ConvolutionalLayer(16, 32, 5, 5, 1));
             layers.Add(new ReLULayer());
             layers.Add(new MaxPooling2DLayer(2, 2));
 
             layers.Add(new GAPLayer());
 
-            layers.Add(new DenseLayer(64, 128));
+            layers.Add(new DenseLayer(32, 128));
             layers.Add(new ReLULayer());
 
             layers.Add(new DenseLayer(128, 10));
@@ -63,6 +63,8 @@ namespace NeuralNet.Core
                 layer.Update(learningRate);
             }
         }
+
+
 
         public double[] Predict(double[,,] input)
         {

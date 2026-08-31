@@ -60,8 +60,8 @@ namespace NeuralNet.Interface
         private void btn_send_Click(object sender, RoutedEventArgs e)
         {
 
-            //double[] answer     =   network.Predict(ScaleAndCenter( GetImageValues()));
-            double[] answer = network.Predict(GetImageValues());
+            double[] answer     =   network.Predict(ScaleAndCenter( GetImageValues()));
+            //double[] answer = network.Predict(GetImageValues());
 
             lbl_result.Content  =   $"0 : {answer[0]:0.00}\n" +
                                     $"1 : {answer[1]:0.00}\n" +
