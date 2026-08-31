@@ -14,7 +14,7 @@ namespace NeuralNet.Training.WPF
         NeuralNetwork   network;
         Epoch           epoch = new Epoch();
         Test            test  = new Test();
-        private int     epochs = 5;
+        private int     epochs = 1;
         public MainWindow()
         {
             InitializeComponent();

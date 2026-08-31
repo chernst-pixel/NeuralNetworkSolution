@@ -16,11 +16,11 @@ namespace NeuralNet.Training
             int      list_length            = trainings_data.Count;
             int      epoch_progress         = 0;
             int      batch_size             = 32;
-            int      evaluation_cycle       = 50;
+            int      evaluation_cycle       = 5;
             int      evaluation_progress    = 0;
             double   cycle_loss             = 0.0;
             double   batch_loss             = 0.0;
-            double   learningRate           = 0.005;
+            double   learningRate           = 0.000001;
             double[] losses = new double[epochs];
             
             for (int epoch = 0; epoch < epochs; epoch++)
@@ -65,7 +65,7 @@ namespace NeuralNet.Training
                 if (batch_progress > 0)
                 {
                     epoch_progress = +batch_progress;
-                    progress.Report([epoch, batch_progress, list_length]);
+                    progress.Report([epoch, epoch_progress, list_length]);
                     batch_loss /= batch_progress;
 
                     // adjust_learning_rate(epoch_loss)
@@ -77,7 +77,7 @@ namespace NeuralNet.Training
 
                 //End Of Epoch
                 losses[epoch] /= list_length;
-                Serialization.Serialize(network);
+                //Serialization.Serialize(network);
             }
             
             //End of Training
